@@ -153,14 +153,79 @@
                 A vantagem de usar um framework como o Django é que muito do código já está pronto para usarmos.
             </p>
 
-            <ul>
-                <li data-marker="*">Para começar, precisamos instalar o Django, o que também exige <a href="https://pip.pypa.io/en/stable/installation/" target="_blank"> instalar o pip</a> caso ainda não o tenha instalado.</li>
-                <li data-marker="*">Uma vez que o pip estiver instalado, você pode executar <code class="plaintext">pip3 install Django</code> no terminal para instalar o Django.</li>
-            </ul>
+            <h3>Passo Essencial: Criando um Ambiente Virtual (venv)</h3>
 
-            <p>
-                Depois de instalar o Django, podemos seguir os passos para criar um novo projeto:
-            </p>
+<p>
+Antes de instalar o Django ou qualquer outro pacote, é uma <strong>prática altamente recomendada</strong> criar um "ambiente virtual" (virtual environment). Pense nisso como uma caixa de areia isolada para cada um dos seus projetos. Isso garante que as dependências de um projeto não interfiram nas de outro e mantém a sua instalação principal do Python limpa.
+</p>
+
+<p>Siga estes passos no seu terminal (Prompt de Comando, PowerShell, ou Terminal no macOS/Linux):</p>
+
+<ol>
+<li>
+<strong>Navegue até a pasta do seu projeto:</strong>
+
+
+Use o comando <code>cd</code> para entrar no diretório onde você quer que seu projeto viva.
+
+
+<code class="plaintext">cd caminho/para/meu_projeto_django</code>
+</li>
+
+
+<li>
+<strong>Crie o ambiente virtual:</strong>
+
+
+Este comando cria uma nova pasta (geralmente chamada de "venv") contendo uma instalação isolada do Python e do pip.
+
+
+<code class="plaintext">python -m venv venv</code>
+
+
+<em>(Em alguns sistemas macOS ou Linux, você talvez precise usar <code>python3</code> em vez de <code>python</code>).</em>
+</li>
+
+
+<li>
+<strong>Ative o ambiente virtual:</strong>
+
+
+Este é o passo crucial. O comando para ativar varia conforme o sistema operacional:
+<ul>
+<li data-marker=""><strong>Windows (Prompt de Comando / CMD):</strong>
+
+
+<code class="plaintext">venv\Scripts\activate</code>
+</li>
+<li data-marker=""><strong>Windows (PowerShell):</strong>
+
+
+<code class="plaintext">venv\Scripts\Activate.ps1</code>
+
+<em>(Se encontrar um erro sobre política de execução, tente rodar este comando primeiro: <code>Set-ExecutionPolicy Unrestricted -Scope Process</code>)</em>
+</li>
+<li data-marker="*"><strong>macOS e Linux:</strong>
+
+
+<code class="plaintext">source venv/bin/activate</code>
+</li>
+</ul>
+<p>Você saberá que o ambiente está ativo porque o nome dele, <strong>(venv)</strong>, aparecerá no início da linha do seu terminal.</p>
+</li>
+</ol>
+
+<p>
+Quando terminar de trabalhar no seu projeto, você pode desativar o ambiente virtual simplesmente digitando o comando <code>deactivate</code> no terminal.
+</p>
+
+<h3>Instalando o Django</h3>
+
+<ul>
+<li data-marker="">Para começar, precisamos instalar o Django, o que também exige <a href="https://pip.pypa.io/en/stable/installation/" target="_blank"> instalar o pip</a> caso ainda não o tenha instalado (o venv já inclui o pip).</li>
+<li data-marker="">Uma vez que o ambiente virtual <strong>(venv)</strong> estiver ativo, você pode executar o comando abaixo no terminal para instalar o Django <strong>apenas neste ambiente</strong>.</li>
+<li data-marker="*"><code class="plaintext">pip install Django</code></li>
+</ul>
 
             <ol>
 
@@ -770,6 +835,9 @@
                 <img src="static3/ryan_css.png" alt="Nome laranja">
                 <br>
             </p>
+
+            <p><strong>Nota:</strong> a depender da versão, é possível ter algum erro envolvendo o import do <code class="plaintext">static</code>.
+            Caso isso aconteça, vá ao <code class="plaintext">settings.py</code> do projeto, procure pela linha <code>STATIC_URL = 'static/'</code> e coloque como <code>STATIC_URL = '/static/'</code></p>
 
             </div>
 
